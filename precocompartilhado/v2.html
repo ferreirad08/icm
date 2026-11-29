@@ -22,7 +22,7 @@ async function sendNote(date) {
 
   const result = await res.json();
 
-  alert(res.status);
+  alert(`${res.status},${res.headers.get("Content-Type")}${(await res.json()).metadata.id}`);
 
   console.log(result);
 }
