@@ -6,18 +6,18 @@
     <title></title>
 </head>
 <body>
-  <button onclick="sendNote(new Date())">Clique</button>
+  <button onclick="sendNote()">Clique</button>
 <script>
 
 const url = "https://icm-jsonbin.ferreirad08.workers.dev";
 
-async function sendNote(date) {
+async function sendNote() {
   const res = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ date })
+    body: JSON.stringify({ date: 1 })
   });
 
   const result = await res.json();
