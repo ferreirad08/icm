@@ -25,7 +25,7 @@ async function main() {
 
 async function getData() {
     const res = await fetch(url, { method: "GET",headers: {
-            "X-Bin-Id": "6b009cd8ffd5d16053d1e264"
+            "X-Bin-Id": window.prompt();
       } })
     console.log((await res.json()).record);
 }
