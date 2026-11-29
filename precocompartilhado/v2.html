@@ -6,24 +6,20 @@
     <title></title>
 </head>
 <body>
-  <button onclick="sendNote()">Clique</button>
+  <button onclick="main()">Clique</button>
 <script>
 
 const url = "https://icm-jsonbin.ferreirad08.workers.dev";
 
-async function sendNote() {
+async function main() {
   const res = await fetch(url, {
     method: "POST",
-    body: JSON.stringify({ date: 3 })
+    body: JSON.stringify({ date: 4 })
   });
 
-  const result = await res.json();
-
-  alert(res.status)
-  alert(res.headers.get("Content-Type"))
-  alert(result.metadata.id)
-
-  console.log(result);
+  console.log(res.status)
+  console.log(res.headers.get("Content-Type"))
+  console.log((await res.json()).metadata.id)
 }
 </script>
 </body>
