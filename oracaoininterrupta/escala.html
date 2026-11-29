@@ -277,6 +277,8 @@
     <script>
       const code = window.location.hash.slice(1);
       const url = `https://api.jsonbin.io/v3/b/${code}`;
+      const urlWorker = "https://icm-jsonbin.ferreirad08.workers.dev";
+      console.log(urlWorker);
 
       const headers = {
         "Content-Type": "application/json",
@@ -370,7 +372,7 @@ ${window.location.href}`;
       }
 
       async function getData() {
-        return (await (await fetch(url, { method: "GET", headers })).json())
+        return (await (await fetch(urlWorker, { method: "GET", headers: { "X-Bin-Id": code } })).json())
           .record;
       }
 
