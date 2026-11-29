@@ -6,7 +6,8 @@
     <title></title>
 </head>
 <body>
-  <button onclick="main()">Clique</button>
+  <button onclick="main()">post</button>
+  <button onclick="getData()">get</button>
 <script>
 
 const url = "https://icm-jsonbin.ferreirad08.workers.dev";
@@ -20,6 +21,11 @@ async function main() {
   console.log(res.status)
   console.log(res.headers.get("Content-Type"))
   console.log(await res.json())
+}
+
+async function getData() {
+    console.log(await (await fetch(url, { method: "GET", headers: { "X-Bin-Id": "6b009cd8ffd5d16053d1e264" } })).json())
+        .record);
 }
 </script>
 </body>
