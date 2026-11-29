@@ -14,12 +14,14 @@ const url = "https://icm-jsonbin.ferreirad08.workers.dev";
 async function sendNote() {
   const res = await fetch(url, {
     method: "POST",
-    body: JSON.stringify({ date: 2 })
+    body: JSON.stringify({ date: 3 })
   });
 
   const result = await res.json();
 
-  alert(`${res.status},${res.headers.get("Content-Type")},${result.metadata.id}`);
+  alert(res.status)
+  alert(res.headers.get("Content-Type"))
+  alert(result.metadata.id)
 
   console.log(result);
 }
