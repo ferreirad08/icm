@@ -15,6 +15,7 @@ const url = "https://icm-jsonbin.ferreirad08.workers.dev";
 async function main() {
   const res = await fetch(url, {
     method: "POST",
+    headers: { "X-Bin-Id": "6b009cd8ffd5d16053d1e264" },
     body: JSON.stringify({ date: 4 })
   });
 
