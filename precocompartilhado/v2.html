@@ -19,7 +19,7 @@ async function main() {
 
   console.log(res.status)
   console.log(res.headers.get("Content-Type"))
-  console.log((await res.json()).metadata.id)
+  console.log(await res.json())
 }
 </script>
 </body>
