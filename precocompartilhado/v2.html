@@ -14,10 +14,7 @@ const url = "https://icm-jsonbin.ferreirad08.workers.dev";
 async function sendNote() {
   const res = await fetch(url, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({ date: 1 })
+    body: JSON.stringify({ date: 2 })
   });
 
   const result = await res.json();
