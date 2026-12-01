@@ -364,9 +364,9 @@ ${window.location.href}`;
       }
 
       async function setData(data) {
-        await fetch(url, {
+        await fetch(urlWorker, {
           method: "PUT",
-          headers,
+          headers: { "X-Bin-Id": code },
           body: JSON.stringify(data),
         });
       }
