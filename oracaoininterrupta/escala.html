@@ -343,7 +343,7 @@ ${window.location.href}`;
       async function dellCb(result) {
         if (result.isConfirmed) {
           openLoading("Aguarde...");
-          const res = await fetch(url, { method: "DELETE", headers });
+          const res = await fetch(urlWorker, { method: "DELETE", headers: { "X-Bin-Id": code } });
           Swal.close();
 
           if (res.status === 200) {
