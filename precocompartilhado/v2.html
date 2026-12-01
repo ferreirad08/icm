@@ -8,6 +8,7 @@
 <body>
   <button onclick="main()">post</button>
   <button onclick="getData()">get</button>
+  <button onclick="_delete()">delete</button>
 <script>
 
 const url = "https://icm-jsonbin.ferreirad08.workers.dev";
@@ -18,15 +19,23 @@ async function main() {
     body: JSON.stringify({ date: 4 })
   });
 
-  console.log(res.status)
-  console.log(res.headers.get("Content-Type"))
-  console.log(await res.json())
+  console.log(res.status);
+  console.log(res.headers.get("Content-Type"));
+  console.log(await res.json());
 }
 
 async function getData() {
-    const res = await fetch(url, { method: "GET",headers: {
+    const res = await fetch(url, { method: "GET", headers: {
             "X-Bin-Id": window.prompt()
       } })
+    console.log((await res.json()).record);
+}
+
+async function _delete() {
+    const res = await fetch(url, { method: "DELETE", headers: {
+            "X-Bin-Id": window.prompt()
+      } })
+    console.log(res.status);
     console.log((await res.json()).record);
 }
 </script>
