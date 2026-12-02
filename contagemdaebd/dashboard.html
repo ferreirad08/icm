@@ -155,13 +155,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
     <script>
       const code = window.location.hash.slice(1);
-      const url = `https://api.jsonbin.io/v3/b/${code}`;
-
-      const headers = {
-        "Content-Type": "application/json",
-        "X-Access-Key":
-          "$2a$10$LfB9pdrUiu066R6K8lu9cOnlKiXIdSxewVhiRKUfxAhQkpgNFCXxe",
-      };
+      const url = "https://icm-jsonbin.ferreirad08.workers.dev";
+      const headers = { "X-Bin-Id": code };
 
       tbody = document.getElementById("tbody");
       const storageKey = "ferreirad08-access";
@@ -626,7 +621,7 @@
           data = JSON.parse(data);
         }
 
-        console.log({ code });
+        console.log(code);
         if (code) {
           const dataRemote = await getData();
           console.log(dataRemote);
