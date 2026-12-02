@@ -665,6 +665,7 @@
         }
 
         if (!data.binId) {
+          console.log(data);
           data["binId"] = (
             await (
               await fetch("https://api.jsonbin.io/v3/b", {
