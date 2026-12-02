@@ -358,12 +358,6 @@
       //const icmLogoUrl =
       //  "https://raw.githubusercontent.com/ferreirad08/ferreirad08.github.io/refs/heads/main/icm/contagemdaebd/assets/icm-logo.png";
       const geoJsonUrl = "https://get.geojs.io/v1/ip/geo.json";
-      const jsonBinUrl = "https://api.jsonbin.io/v3/b";
-      const headers = {
-        "Content-Type": "application/json",
-        "X-Access-Key":
-          "$2a$10$ntrBXh1CbHp/rR4rP3lZ3OCDV0xLL9NCvJ7HdCIDMvevpwrolLNY.",
-      };
 
       const currentCountKey = "contagemdaebd";
       const historyCountKey = "ferreirad08-access";
@@ -673,10 +667,11 @@
         if (!data.binId) {
           data["binId"] = (
             await (
-              await fetch(jsonBinUrl, {
+              await fetch("https://api.jsonbin.io/v3/b", {
                 method: "POST",
                 headers: {
-                  ...headers,
+                  "Content-Type": "application/json",
+                  "X-Access-Key": "$2a$10$ntrBXh1CbHp/rR4rP3lZ3OCDV0xLL9NCvJ7HdCIDMvevpwrolLNY.",
                   "X-Bin-Name": "contagemdaebd",
                   "X-Collection-Id": "68e70383d0ea881f409a6791",
                 },
@@ -688,11 +683,10 @@
           window.localStorage.setItem(historyCountKey, JSON.stringify(data));
         }
 
-        await fetch(jsonBinUrl + "/" + data.binId, {
-          method: "PUT",
-          headers,
-          body: JSON.stringify(data),
-        });
+        const url = "https://icm-jsonbin.ferreirad08.workers.dev";
+        const headers = { "X-Bin-Id": data.binId };
+
+        await fetch(url, { method: "PUT", headers, body: JSON.stringify(data) });
       }
 
       function toBase64(str) {
