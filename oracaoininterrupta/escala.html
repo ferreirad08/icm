@@ -362,7 +362,9 @@ ${window.location.href}`;
 
       async function getData() {
         const res = await fetch(url, { method: "GET", headers });
-        return (await res.json()).record;
+        const content = await res.text();
+        console.log("Content:", content);
+        return JSON.parse(content).record;
       }
 
       async function removeRegister(interval, name) {
