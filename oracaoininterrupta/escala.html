@@ -363,7 +363,6 @@ ${window.location.href}`;
       async function getData() {
         const res = await fetch(url, { method: "GET", headers });
         const content = await res.text();
-        console.log("Jsonbin-Code:", res.headers.get("Jsonbin-Code"));
         console.log("Content:", content);
         return JSON.parse(content).record;
       }
