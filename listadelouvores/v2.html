@@ -379,6 +379,9 @@
     <button id="button_0" onclick="clean()">
       <i class="bi bi-x-lg"></i>&ensp;Limpar
     </button>
+    <button onclick="setVersion(this)">
+      <i class="bi bi-option"></i>&ensp;Versão 2018
+    </button>
     <button id="button_1" onclick="share()">
       <i class="bi bi-share"></i>&ensp;Compartilhar
     </button>
@@ -402,7 +405,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <script>
-      const listaFinal = [...hinos, ...cias]
+      let listaFinal = [...hinos, ...cias]
         .sort((a, b) => {
         const numA = parseInt(a.split(" - ")[0], 10);
         const numB = parseInt(b.split(" - ")[0], 10);
@@ -666,6 +669,25 @@
 
         setColor("black");
         window.localStorage.setItem(storageKey, JSON.stringify(list));
+      }
+
+      function setVersion(el) {
+        let current;
+
+        if (el.innerHTML.includes("2027")) {
+          el.innerHTML = el.innerHTML.replace("2027", "2018");
+          current = hinos;
+        } else {
+          el.innerHTML = el.innerHTML.replace("2018", "2027");
+          current = novaNumeracao;
+        }
+
+        listaFinal = [...current, ...cias]
+          .sort((a, b) => {
+          const numA = parseInt(a.split(" - ")[0], 10);
+          const numB = parseInt(b.split(" - ")[0], 10);
+          return numA - numB;
+        });
       }
 
       /*(async () => {
