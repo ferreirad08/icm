@@ -1,5 +1,6 @@
 const novaNumeracao = [
-    "1 - O sangue de Jesus tem poder",
+    "CONTRA CAPA - (v2027) Aquilo que fui não sou mais",
+    "1 - (v2027) O sangue de Jesus tem poder",
     "2 - Teu santo Filho (Cordeiro de Deus)",
     "3 - Clamo a ti",
     "4 - Clamando estou",
