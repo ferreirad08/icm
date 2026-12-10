@@ -106,9 +106,10 @@
         text-align: left;
       }
 
-      button {
+      button,
+      select {
         background-color: #151b54;
-        color: #ffffff;
+        color: #fff;
         border: none;
         padding-left: 13px;
         padding-right: 13px;
@@ -120,7 +121,7 @@
 
       #button_0 {
         margin-left: calc(50% - 175px);
-        background-color: #ffffff;
+        background-color: #fff;
         color: #151b54;
         border: 2px solid #151b54;
       }
@@ -160,7 +161,7 @@
         width: var(--date-width);
         margin-left: calc(50% - var(--date-width) / 2);
         font-family: Arial, Helvetica, sans-serif;
-        background-color: #ffffff;
+        background-color: #fff;
         font-size: 15px;
         border: none;
         border-radius: 0px;
@@ -172,7 +173,7 @@
 
       #filter-input {
         font-family: Arial, Helvetica, sans-serif;
-        background-color: #ffffff;
+        background-color: #fff;
         font-size: 18px;
         border: none;
         width: var(--date-width);
@@ -379,6 +380,14 @@
     <button id="button_0" onclick="clean()">
       <i class="bi bi-x-lg"></i>&ensp;Limpar
     </button>
+    <select onchange="setVersion(this.value)">
+      <option>
+        Versão 2018
+      </option>
+      <option>
+        Versão 2027
+      </option>
+    </select>
     <button id="button_1" onclick="share()">
       <i class="bi bi-share"></i>&ensp;Compartilhar
     </button>
@@ -402,12 +411,8 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <script>
-      const listaFinal = [...hinos, ...cias]
-        .sort((a, b) => {
-        const numA = parseInt(a.split(" - ")[0], 10);
-        const numB = parseInt(b.split(" - ")[0], 10);
-        return numA - numB;
-      });
+      let listaFinal;
+      setVersion("Versão 2018");
 
       const storageKey = "listadelouvores";
       let list = window.localStorage.getItem(storageKey);
@@ -666,6 +671,23 @@
 
         setColor("black");
         window.localStorage.setItem(storageKey, JSON.stringify(list));
+      }
+
+      function setVersion(value) {
+        let current;
+
+        if (value.includes("2027")) {
+          current = novaNumeracao;
+        } else {
+          current = hinos;
+        }
+
+        listaFinal = [...current, ...cias]
+          .sort((a, b) => {
+          const numA = parseInt(a.split(" - ")[0], 10);
+          const numB = parseInt(b.split(" - ")[0], 10);
+          return numA - numB;
+        });
       }
 
       /*(async () => {
