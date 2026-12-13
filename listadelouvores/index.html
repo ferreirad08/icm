@@ -500,13 +500,8 @@
             const results = document.getElementById("filter-results");
 
             input.addEventListener("input", () => {
-              let tempList;
-
-              if (Number.isNaN(Number(input.value))) {
-                tempList = [input.value, ...listaFinal];
-              } else {
-                tempList = listaFinal;
-              }
+              const byName = Number.isNaN(Number(input.value));
+              const tempList = byName ? [input.value, ...listaFinal] : listaFinal;
 
               results.innerHTML = "";
 
@@ -514,7 +509,10 @@
 
               for (item of tempList) {
                 item = item.replace("'", " ");
-                if (normalizeText(item).includes(normalizeText(input.value))) {
+                if (
+                  (byName && normalizeText(item).includes(normalizeText(input.value))) ||
+                  item.startsWith(input.value)
+                ) {
                   count++;
                   if (count > 6) break;
                   results.innerHTML =
