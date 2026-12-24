@@ -417,6 +417,10 @@
             input: "meu-input-estilizado",
           },
           inputValidator: (value) => {
+            if (value.trim().length > 20) {
+              return "Entre com no máximo 20 caracteres!";
+            }
+
             if (value.includes(",")) {
               return "O nome não pode conter vírgulas!";
             }
